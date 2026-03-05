@@ -1,101 +1,52 @@
 import 'package:flutter/material.dart';
+import 'dream_journal_page.dart'; // Import halaman baru
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  void _showLogoutDialog(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          backgroundColor: const Color(0xFF1A2A33),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-          title: const Text("Logout", style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
-          content: const Text("Yakin ingin logout?", style: TextStyle(color: Colors.white70)),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text("Batal", style: TextStyle(color: Colors.purpleAccent)),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.white.withOpacity(0.1),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-              ),
-              onPressed: () {
-                Navigator.pop(context);
-                Navigator.pushReplacementNamed(context, '/login');
-              },
-              child: const Text("Logout", style: TextStyle(color: Colors.white)),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: Padding(
+          padding: const EdgeInsets.all(20.0),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: 20),
+              // Header Profil Singkat
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Column(
+                  const Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text("DreamVault", style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: Colors.white)),
-                      Text("Analyzing your subconscious...", style: TextStyle(color: Colors.cyanAccent.withOpacity(0.7))),
+                      Text("DreamVault", style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.white, letterSpacing: 1.2)),
+                      Text("Koneksi Kolektif: Aktif", style: TextStyle(color: Colors.cyanAccent, fontSize: 12, fontWeight: FontWeight.w500)),
                     ],
                   ),
-                  Row(
-                    children: [
-                      _headerIcon(Icons.notifications_none, context),
-                      const SizedBox(width: 10),
-                      _headerIcon(Icons.logout, context, isLogout: true),
-                    ],
-                  )
+                  CircleAvatar(backgroundColor: Colors.white.withOpacity(0.1), child: const Icon(Icons.bolt, color: Colors.yellowAccent)),
                 ],
               ),
               const SizedBox(height: 30),
-              Center(
-                child: Stack(
-                  alignment: Alignment.center,
+              
+              // Grid Menu
+              Expanded(
+                child: GridView.count(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 15,
+                  mainAxisSpacing: 15,
                   children: [
-                    const SizedBox(
-                      width: 180,
-                      height: 180,
-                      child: CircularProgressIndicator(
-                        value: 0.85,
-                        strokeWidth: 10,
-                        backgroundColor: Colors.white10,
-                        valueColor: AlwaysStoppedAnimation<Color>(Colors.cyanAccent),
-                      ),
-                    ),
-                    const Column(
-                      children: [
-                        Text("85%", style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold, color: Colors.white)),
-                        Text("Lucidity Level", style: TextStyle(color: Colors.white54)),
-                      ],
-                    )
+                    _buildGridItem(context, Icons.edit_note_rounded, "Journal", "Catat mimpi semalam", 
+                      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (context) => const DreamJournalPage()))),
+                    _buildGridItem(context, Icons.cloud_circle_outlined, "Collective", "Mimpi orang lain"),
+                    _buildGridItem(context, Icons.auto_graph_rounded, "Analytics", "Pola bawah sadar"),
+                    _buildGridItem(context, Icons.language_rounded, "Global Feed", "Trending topik"),
+                    _buildGridItem(context, Icons.security_outlined, "Private", "Vault terkunci"),
+                    _buildGridItem(context, Icons.settings_rounded, "Settings", "Konfigurasi"),
                   ],
                 ),
               ),
-              const SizedBox(height: 30),
-              _buildProgressCard(),
-              const SizedBox(height: 30),
-              const Text("Dream Terminal", style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Colors.white)),
-              const SizedBox(height: 15),
-              _buildMenu(Icons.cyclone, "Lucid Control", "Master your dream state"),
-              _buildMenu(Icons.auto_stories, "Vault Archives", "Read past dream logs"),
-              _buildMenu(Icons.psychology, "AI Interpreter", "Decipher hidden meanings"),
-              const SizedBox(height: 20),
             ],
           ),
         ),
@@ -103,74 +54,33 @@ class HomePage extends StatelessWidget {
     );
   }
 
-  Widget _headerIcon(IconData icon, BuildContext context, {bool isLogout = false}) {
-    return Container(
-      decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), shape: BoxShape.circle),
-      child: IconButton(
-        icon: Icon(icon, color: isLogout ? Colors.redAccent : Colors.cyanAccent),
-        onPressed: () => isLogout ? _showLogoutDialog(context) : null,
-      ),
-    );
-  }
-
-  Widget _buildProgressCard() {
-    return Container(
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.05),
+  Widget _buildGridItem(BuildContext context, IconData icon, String title, String subtitle, {VoidCallback? onTap}) {
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap ?? () {},
         borderRadius: BorderRadius.circular(25),
-        border: Border.all(color: Colors.white10),
-      ),
-      child: const Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white.withOpacity(0.05),
+            borderRadius: BorderRadius.circular(25),
+            border: Border.all(color: Colors.white10),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Text("Dream Streak", style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: Colors.white)),
-              Text("🔥 7 Nights", style: TextStyle(color: Colors.orangeAccent, fontWeight: FontWeight.bold)),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(color: Colors.cyanAccent.withOpacity(0.1), shape: BoxShape.circle),
+                child: Icon(icon, size: 32, color: Colors.cyanAccent),
+              ),
+              const SizedBox(height: 12),
+              Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.white)),
+              const SizedBox(height: 4),
+              Text(subtitle, style: const TextStyle(fontSize: 10, color: Colors.white38), textAlign: TextAlign.center),
             ],
           ),
-          SizedBox(height: 15),
-          LinearProgressIndicator(
-            value: 0.7,
-            backgroundColor: Colors.white10,
-            valueColor: AlwaysStoppedAnimation<Color>(Colors.cyanAccent),
-            minHeight: 6,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildMenu(IconData icon, String title, String subtitle) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      padding: const EdgeInsets.all(15),
-      decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.03),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.white10),
-      ),
-      child: Row(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: Colors.cyanAccent.withOpacity(0.1), borderRadius: BorderRadius.circular(15)),
-            child: Icon(icon, color: Colors.cyanAccent),
-          ),
-          const SizedBox(width: 15),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.white)),
-                Text(subtitle, style: const TextStyle(color: Colors.white54, fontSize: 13)),
-              ],
-            ),
-          ),
-          const Icon(Icons.arrow_forward_ios, size: 14, color: Colors.white24),
-        ],
+        ),
       ),
     );
   }
