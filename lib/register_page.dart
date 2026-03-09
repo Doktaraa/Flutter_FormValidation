@@ -1,96 +1,170 @@
 import 'package:flutter/material.dart';
-import 'dart:ui';
+import 'login_page.dart';
 
-class RegisterPage extends StatelessWidget {
+class RegisterPage extends StatefulWidget {
+  @override
+  _RegisterPageState createState() => _RegisterPageState();
+}
+
+class _RegisterPageState extends State<RegisterPage> {
+
+  final _formKey = GlobalKey<FormState>();
+
+  final nameController = TextEditingController();
+  final emailController = TextEditingController();
+  final passwordController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
-      // Menggunakan Stack agar background gradasinya muncul
-      body: Stack(
-        children: [
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [Color(0xFF2C5364), Color(0xFF0F2027)],
-              ),
-            ),
-          ),
-          Center(
-            child: SingleChildScrollView(
-              padding: EdgeInsets.all(25),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(30),
-                child: BackdropFilter(
-                  filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
-                  child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 40),
-                    decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.1),
-                      borderRadius: BorderRadius.circular(30),
-                      border: Border.all(color: Colors.white.withOpacity(0.2)),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          "Daftar Pemimpi",
-                          style: TextStyle(
-                            fontSize: 28,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.white,
-                          ),
-                        ),
-                        SizedBox(height: 30),
-                        _buildField("Nama Lengkap", Icons.person_add_alt_1),
-                        SizedBox(height: 15),
-                        _buildField("Email", Icons.email_outlined),
-                        SizedBox(height: 15),
-                        _buildField("Password", Icons.lock_outline, isPass: true),
-                        SizedBox(height: 40),
-                        SizedBox(
-                          width: double.infinity,
-                          height: 50,
-                          child: ElevatedButton(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Colors.cyanAccent.shade700,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+
+      backgroundColor: Color(0xFFE8F5E9),
+
+      body: Center(
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(24),
+
+            child: Column(
+              children: [
+
+                Icon(
+                  Icons.menu_book,
+                  size: 80,
+                  color: Color(0xFF1B5E20),
+                ),
+
+                SizedBox(height: 10),
+
+                Text(
+                  "Create Account",
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+
+                SizedBox(height: 30),
+
+                Card(
+                  elevation: 6,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+
+                  child: Padding(
+                    padding: EdgeInsets.all(20),
+
+                    child: Form(
+                      key: _formKey,
+
+                      child: Column(
+                        children: [
+
+                          TextFormField(
+                            controller: nameController,
+                            decoration: InputDecoration(
+                              labelText: "Full Name",
+                              prefixIcon: Icon(Icons.person),
                             ),
-                            onPressed: () {
-                              // Setelah daftar, arahkan ke Login
-                              Navigator.pushReplacementNamed(context, '/login');
+
+                            validator: (value){
+                              if(value!.isEmpty){
+                                return "Nama tidak boleh kosong";
+                              }
+                              return null;
                             },
-                            child: Text("DAFTAR SEKARANG", style: TextStyle(color: Colors.white)),
                           ),
-                        ),
-                        TextButton(
-                          onPressed: () => Navigator.pop(context),
-                          child: Text("Sudah punya akun? Login", style: TextStyle(color: Colors.white70)),
-                        ),
-                      ],
+
+                          SizedBox(height: 15),
+
+                          TextFormField(
+                            controller: emailController,
+                            decoration: InputDecoration(
+                              labelText: "Email",
+                              prefixIcon: Icon(Icons.email),
+                            ),
+
+                            validator: (value){
+                              if(value!.isEmpty){
+                                return "Email tidak boleh kosong";
+                              }
+                              return null;
+                            },
+                          ),
+
+                          SizedBox(height: 15),
+
+                          TextFormField(
+                            controller: passwordController,
+                            obscureText: true,
+                            decoration: InputDecoration(
+                              labelText: "Password",
+                              prefixIcon: Icon(Icons.lock),
+                            ),
+
+                            validator: (value){
+                              if(value!.isEmpty){
+                                return "Password tidak boleh kosong";
+                              }
+                              return null;
+                            },
+                          ),
+
+                          SizedBox(height: 25),
+
+                          SizedBox(
+                            width: double.infinity,
+
+                            child: ElevatedButton(
+                              onPressed: () {
+
+                                if(_formKey.currentState!.validate()){
+
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    SnackBar(
+                                      content: Text("Registrasi Berhasil"),
+                                      backgroundColor: Colors.green,
+                                    ),
+                                  );
+
+                                  Future.delayed(Duration(seconds: 2), () {
+
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (context) => LoginPage(),
+                                      ),
+                                    );
+
+                                  });
+
+                                }
+
+                              },
+
+                              child: Text("REGISTER"),
+                            ),
+                          ),
+
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
+
+                SizedBox(height: 20),
+
+                Text(
+                  "Setelah registrasi, silakan login",
+                  style: TextStyle(color: Colors.grey),
+                )
+
+              ],
             ),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildField(String hint, IconData icon, {bool isPass = false}) {
-    return TextField(
-      obscureText: isPass,
-      style: TextStyle(color: Colors.white),
-      decoration: InputDecoration(
-        prefixIcon: Icon(icon, color: Colors.cyanAccent),
-        hintText: hint,
-        hintStyle: TextStyle(color: Colors.white38),
-        filled: true,
-        fillColor: Colors.white.withOpacity(0.05),
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(15), borderSide: BorderSide.none),
+        ),
       ),
     );
   }

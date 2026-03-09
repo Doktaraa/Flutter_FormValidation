@@ -1,31 +1,39 @@
 import 'package:flutter/material.dart';
 import 'splash_screen.dart';
-import 'login_page.dart';
-import 'register_page.dart';
-import 'main_wrapper.dart'; // File baru untuk navigasi
 
-void main() => runApp(const DreamVaultApp());
+void main() {
+  runApp(BookVerseApp());
+}
 
-class DreamVaultApp extends StatelessWidget {
-  const DreamVaultApp({super.key});
-
+class BookVerseApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'DreamVault',
+      title: "BookVerse",
+
       theme: ThemeData(
-        brightness: Brightness.dark, 
-        primarySwatch: Colors.cyan,
-        scaffoldBackgroundColor: const Color(0xFF0F2027),
+        primaryColor: Color(0xFF1B5E20),
+        scaffoldBackgroundColor: Color(0xFFE8F5E9),
+
+        appBarTheme: AppBarTheme(
+          backgroundColor: Color(0xFF1B5E20),
+          elevation: 0,
+          centerTitle: true,
+        ),
+
+        elevatedButtonTheme: ElevatedButtonThemeData(
+          style: ElevatedButton.styleFrom(
+            backgroundColor: Color(0xFF1B5E20),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            padding: EdgeInsets.symmetric(vertical: 14),
+          ),
+        ),
       ),
-      initialRoute: '/',
-      routes: {
-        '/': (context) => SplashScreen(),
-        '/login': (context) => LoginPage(),
-        '/register': (context) => RegisterPage(),
-        '/home': (context) => const MainWrapper(), 
-      },
+
+      home: SplashScreen(),
     );
   }
 }
